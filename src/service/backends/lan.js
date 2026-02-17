@@ -387,7 +387,7 @@ export const ChannelService = GObject.registerClass({
 
             // Check if channel is already open with this address
             if (this.channels.has(channel.address))
-                return;
+                return debug(`Channel already open for address ${channel.address}`);
 
             this._channels.set(channel.address, channel);
 
@@ -732,7 +732,7 @@ export const Channel = GObject.registerClass({
      * @param {Gio.TcpConnection} connection - The incoming connection
      */
     async accept(connection) {
-        debug(`${this.address} (${this.uuid})`);
+        debug(`accepting ${this.address} (${this.uuid})`);
 
         try {
             this._connection = connection;
@@ -787,7 +787,7 @@ export const Channel = GObject.registerClass({
      * @param {Gio.SocketConnection} connection - The remote connection
      */
     async open(connection) {
-        debug(`${this.address} (${this.uuid})`);
+        debug(`opening ${this.address} (${this.uuid})`);
 
         try {
             this._connection = connection;
@@ -817,7 +817,7 @@ export const Channel = GObject.registerClass({
         if (this.closed)
             return;
 
-        debug(`${this.address} (${this.uuid})`);
+        debug(`closing ${this.address} (${this.uuid})`);
         this._closed = true;
         this.notify('closed');
 
